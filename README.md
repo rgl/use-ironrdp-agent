@@ -113,6 +113,29 @@ ironrdp-agent \
     stop
 ```
 
+Install `ironrdp-viewer`:
+
+```bash
+wget -O- https://github.com/Devolutions/IronRDP/releases/download/ironrdp-viewer-v0.2.0/ironrdp-viewer-0.2.0-linux-x64.tar.gz | tar xzf - -C "$PWD"
+alias ironrdp-viewer="$PWD/ironrdp-viewer"
+#sudo apt-get update && sudo apt-get install libasound2-dev cmake
+#cargo install --git https://github.com/Devolutions/IronRDP.git --rev de18d6d59a6f13f2d0f56f8ddd92bf0f4a6fc680 ironrdp-viewer
+```
+
+Use `ironrdp-viewer`:
+
+```bash
+# NB --drive in only supported when executed from a windows host.
+ironrdp-viewer \
+    --username Administrator \
+    --password vagrant \
+    --desktop-width 1280 \
+    --desktop-height 720 \
+    --scale-desktop 200 \
+    --drive "host,$PWD" \
+    192.168.8.22
+```
+
 ## Alternatives
 
 * https://github.com/FlaUI/FlaUI
