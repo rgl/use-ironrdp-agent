@@ -4,16 +4,28 @@ Shows how to use the [ironrdp-agent](https://github.com/Devolutions/IronRDP/tree
 
 ## Usage
 
+Install rust.
+
+Install `ironrdp-agent`:
+
 ```bash
-#wget -O- https://github.com/Devolutions/IronRDP/releases/download/ironrdp-agent-v0.1.0/ironrdp-agent-0.1.0-linux-x64.tar.gz | tar xzf - -C "$PWD"
-#alias ironrdp-agent="$PWD/ironrdp-agent"
-cargo install --git https://github.com/Devolutions/IronRDP.git --rev cc63ef7d6477fc20b7667bb7e2bd4775c1f55145 ironrdp-agent
+wget -O- https://github.com/Devolutions/IronRDP/releases/download/ironrdp-agent-v0.2.0/ironrdp-agent-0.2.0-linux-x64.tar.gz | tar xzf - -C "$PWD"
+alias ironrdp-agent="$PWD/ironrdp-agent"
+#cargo install --git https://github.com/Devolutions/IronRDP.git --rev de18d6d59a6f13f2d0f56f8ddd92bf0f4a6fc680 ironrdp-agent
 ironrdp-agent --help
 ironrdp-agent --help-agent
+```
+
+Use `ironrdp-agent`:
+
+```bash
 ironrdp-agent \
-    daemon-start \
-    --skip-certificate-check \
-    &
+    daemon \
+    start \
+    --skip-certificate-check
+ironrdp-agent \
+    daemon \
+    status
 # export AGENT_RDP_USERNAME=Administrator
 # export AGENT_RDP_PASSWORD=vagrant
 ironrdp-agent \
@@ -46,16 +58,17 @@ ironrdp-agent \
     desktop.png
 xdg-open desktop.png
 # NB you must install the Devolutions Agent inside the RDP server machine. e.g., using the powershell script:
-#       $archiveUrl = 'https://github.com/Devolutions/devolutions-gateway/releases/download/v2026.3.3/DevolutionsAgent-2026.3.3-x64.msi'
+#       $archiveUrl = 'https://github.com/Devolutions/devolutions-gateway/releases/download/v2027.1.0/DevolutionsAgent-2027.1.0-x64.msi'
 #       $archivePath = "$env:TEMP\$(Split-Path -Leaf $archiveUrl)"
 #       (New-Object System.Net.WebClient).DownloadFile($archiveUrl, $archivePath)
 #       $logPath = "$archivePath.install.log"
 #       # NB this installs the binaries to C:\Program Files\Devolutions\Agent.
 #       # NB this installs and starts the DevolutionsAgent service (runs-as SYSTEM).
-#       msiexec /i $archivePath /qn /L*v "$archivePath.log" | Out-String -Stream
+#       msiexec /i $archivePath /qn /L*v $logPath | Out-String -Stream
 #       if ($LASTEXITCODE) {
-#           throw "installation failed with exit code $LASTEXITCODE (0x$($LASTEXITCODE.ToString('X8'))). See $archivePath.log."
+#           throw "installation failed with exit code $LASTEXITCODE (0x$($LASTEXITCODE.ToString('X8'))). See $logPath."
 #       }
+#       Get-Service DevolutionsAgent
 # see https://github.com/Devolutions/IronRDP/issues/1889
 ironrdp-agent \
     now \
@@ -85,19 +98,19 @@ ironrdp-agent \
     query.exe \
     --parameters 'user'
 # logoff.
-# NB there's no ironrdp-agent disconnect --logoff or logoff command, so
-#    workaround by executing logoff.exe.
-#    see https://github.com/Devolutions/IronRDP/issues/1855
 ironrdp-agent \
-    now \
-    exec \
-    process \
-    logoff.exe
+    logoff
 # or disconnect.
 ironrdp-agent \
     disconnect
 ironrdp-agent \
     status
+ironrdp-agent \
+    daemon \
+    status
+ironrdp-agent \
+    daemon \
+    stop
 ```
 
 ## Alternatives
